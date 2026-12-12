@@ -34,7 +34,7 @@ const mockLocation = roxy.location;
 
 const ok = <T>(data: T) => ({ data, error: undefined });
 
-const birth = { date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: 'Asia/Kolkata' };
+const birth = { date: '1990-07-04', time: '10:12:00', latitude: 41.85, longitude: -87.65, timezone: 'America/Chicago' };
 
 beforeEach(() => {
   for (const fn of [...Object.values(mockVedic), ...Object.values(mockLocation)]) fn.mockReset();
@@ -42,11 +42,11 @@ beforeEach(() => {
 
 describe('vedicApi success paths', () => {
   it('searchCities geocodes and returns the cities array', async () => {
-    const cities = [{ city: 'Delhi', country: 'India', latitude: 28.61, longitude: 77.2, timezone: 'Asia/Kolkata' }];
+    const cities = [{ city: 'Chicago', country: 'United States', latitude: 41.85, longitude: -87.65, timezone: 'America/Chicago' }];
     mockLocation.searchCities.mockResolvedValue(ok({ total: 1, limit: 10, offset: 0, cities }));
-    const result = await vedicApi.searchCities('Delhi');
-    expect(mockLocation.searchCities).toHaveBeenCalledWith({ query: { q: 'Delhi' } });
-    expect(result[0].city).toBe('Delhi');
+    const result = await vedicApi.searchCities('Chicago');
+    expect(mockLocation.searchCities).toHaveBeenCalledWith({ query: { q: 'Chicago' } });
+    expect(result[0].city).toBe('Chicago');
   });
 
   it('getBirthChart forwards the birth body and returns the chart', async () => {
@@ -64,7 +64,7 @@ describe('vedicApi success paths', () => {
 
   it('getPanchang sends date plus location and returns the almanac', async () => {
     mockVedic.getDetailedPanchang.mockResolvedValue(ok({ tithi: { name: 'Pratipada' } }));
-    const body = { date: '2026-05-23', latitude: 28.6139, longitude: 77.209, timezone: 'Asia/Kolkata' };
+    const body = { date: '2026-05-23', latitude: 41.85, longitude: -87.65, timezone: 'America/Chicago' };
     const panchang = await vedicApi.getPanchang(body);
     expect(mockVedic.getDetailedPanchang).toHaveBeenCalledWith({ body });
     expect(panchang.tithi.name).toBe('Pratipada');
@@ -99,7 +99,7 @@ describe('vedicApi success paths', () => {
   });
 
   it('getKpRulingPlanets returns the horary planets', async () => {
-    const body = { latitude: 28.6139, longitude: 77.209, timezone: 'Asia/Kolkata' };
+    const body = { latitude: 41.85, longitude: -87.65, timezone: 'America/Chicago' };
     mockVedic.getKpRulingPlanets.mockResolvedValue(ok({ rulingPlanets: ['Venus', 'Mercury'] }));
     const kp = await vedicApi.getKpRulingPlanets(body);
     expect(mockVedic.getKpRulingPlanets).toHaveBeenCalledWith({ body });
