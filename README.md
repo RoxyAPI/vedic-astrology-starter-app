@@ -111,7 +111,7 @@ import { createRoxy } from '@roxyapi/sdk';
 const roxy = createRoxy(process.env.EXPO_PUBLIC_ROXY_API_KEY!);
 
 // 0. Geocode the birth city. timezone is the IANA string, passed straight into any chart.
-const { data: places } = await roxy.location.searchCities({ query: { q: 'Delhi, India' } });
+const { data: places } = await roxy.location.searchCities({ query: { q: 'Chicago' } });
 const { latitude, longitude, timezone } = places.cities[0];
 
 // 1. Kundli (D1 Rashi chart). The top India astrology query, the entry point for every Jyotish product.
