@@ -7,6 +7,8 @@
 
 Open-source React Native (Expo) template for a Vedic astrology app: Kundli (D1 Rashi chart), Navamsa (D9), Vimshottari Dasha, detailed Panchang, and Ashtakoota Guna Milan matching. Built on the [Roxy](https://roxyapi.com) Vedic Astrology API and the official [@roxyapi/sdk](https://www.npmjs.com/package/@roxyapi/sdk). One API key, every Jyotish and KP endpoint, full control over your native UI.
 
+MIT licensed. Runs on a RoxyAPI key: a free 14-day trial key on request at [roxyapi.com/contact](https://roxyapi.com/contact?subject=trial), or any plan from $39 a month for every domain.
+
 Fork it, set one environment variable, and ship.
 
 ## Screenshots
@@ -50,7 +52,7 @@ npm install
 
 ### 2. Get your API key
 
-Get instant access at **[roxyapi.com/pricing](https://roxyapi.com/pricing)**. One key unlocks every Vedic and KP endpoint. Add it to `.env`:
+Get instant access at **[roxyapi.com/pricing](https://roxyapi.com/pricing)**, or ask for a free 14-day trial key at [roxyapi.com/contact](https://roxyapi.com/contact?subject=trial). One key unlocks every Vedic and KP endpoint. Add it to `.env`:
 
 ```
 EXPO_PUBLIC_ROXY_API_KEY=your-api-key-here
@@ -189,7 +191,7 @@ src/
 
 - **Breadth.** Vedic astrology plus Western astrology, forecast, human design, Chinese astrology, feng shui, Mesoamerican astrology, vastu, numerology, kabbalah, tarot, biorhythm, ayurveda, I Ching, crystals, dreams, and angel numbers under one key.
 - **Type-safe.** The SDK types come from one OpenAPI pipeline, so response shapes cannot drift from what the API returns.
-- **Eight languages.** Pass `query: { lang }` on the interpretation endpoints for English, Hindi, Turkish, Spanish, German, Portuguese, French, or Russian.
+- **10+ languages.** Pass `query: { lang }` on the interpretation endpoints for English, Hindi, Turkish, Spanish, German, Portuguese, French, Russian and more.
 - **Remote MCP.** Connect AI agents to every Vedic endpoint at `roxyapi.com/mcp/vedic-astrology`, no local setup.
 
 ## Links
